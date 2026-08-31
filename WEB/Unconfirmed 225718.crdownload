@@ -1,0 +1,11 @@
+const nav=document.getElementById('nav'); const menuBtn=document.getElementById('menuBtn'); const links=document.getElementById('links');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>12));
+menuBtn.addEventListener('click',()=>{const open=links.classList.toggle('open');menuBtn.setAttribute('aria-expanded',open)});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}));
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12}); document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;document.querySelectorAll('.project').forEach(p=>p.classList.toggle('is-hidden',f!=='all'&&p.dataset.cat!==f))}));
+
+document.querySelectorAll('.faq-btn').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.parentElement;const open=item.classList.toggle('open');btn.setAttribute('aria-expanded',open);btn.querySelector('span').textContent=open?'−':'+'}));
+
+document.getElementById('projectForm').addEventListener('submit',e=>{e.preventDefault();const form=e.currentTarget;const data=new FormData(form);const lines=[...data.entries()].filter(([k,v])=>k!=='Reference'&&String(v).trim()).map(([k,v])=>`${k}: ${v}`).join('\n');const subject=encodeURIComponent('Project enquiry — Create with Shubham');const body=encodeURIComponent(lines);window.location.href=`mailto:shubhamsolanki2908@gmail.com?subject=${subject}&body=${body}`});
